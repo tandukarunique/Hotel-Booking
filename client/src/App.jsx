@@ -20,7 +20,7 @@ const App = () => {
     widgetScript.src = "https://uat.chatboq.com/widget.js";
     widgetScript.setAttribute(
       "data-orgId",
-      "3db2e549-0b15-48ac-8a75-698cf7a58970",
+      "e4ef84bd-1bff-43ed-9a99-918cc47322a2",
     );
     widgetScript.async = true;
 
