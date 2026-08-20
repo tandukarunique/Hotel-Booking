@@ -16,28 +16,21 @@ const App = () => {
   const isOwnerPath = useLocation().pathname.includes("owner");
 
   useEffect(() => {
+    // Set the config variables that the widget script expects
+    window.CHATGURU_WIDGET_KEY = "pk_live_95c46c391a64";
+    window.CHATGURU_API_URL = "https://api.chatdrill.com";
+
+    // Create and append the widget loader script
     const widgetScript = document.createElement("script");
-    widgetScript.src = "https://uat.chatboq.com/widget.js";
-    widgetScript.setAttribute(
-      "data-orgId",
-      "3db2e549-0b15-48ac-8a75-698cf7a58970",
-    );
+    widgetScript.type = "text/javascript";
+    widgetScript.src = "https://api.chatdrill.com/widget-loader/widget.js";
     widgetScript.async = true;
-
-    const previewScript = document.createElement("script");
-    previewScript.src = "https://uat.chatboq.com/live-preview.js";
-    previewScript.setAttribute(
-      "data-widget-origin",
-      "https://uat.chatboq.com/",
-    );
-    previewScript.async = true;
-
     document.body.appendChild(widgetScript);
-    document.body.appendChild(previewScript);
 
     return () => {
       document.body.removeChild(widgetScript);
-      document.body.removeChild(previewScript);
+      delete window.CHATGURU_WIDGET_KEY;
+      delete window.CHATGURU_API_URL;
     };
   }, []);
 
